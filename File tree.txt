@@ -1,0 +1,28 @@
+laforge-model-serving/
+  README.md
+  forge-deps.yaml
+  forge-deps.schema.json
+
+  CONTRIBUTING.md
+  RELEASE.md
+  SECURITY.md
+
+  docs/
+    MODEL_IDENTITY.md
+    ENDPOINTS.md
+    HEALTHCHECKS.md
+    VRAM_PROFILES.md
+    CUDA_DRIVER_NOTES.md
+
+  compose/
+    docker-compose.model-serving.yml
+    .env.example
+
+  scripts/
+    validate_forge_deps.py
+    smoke_test.ps1
+    smoke_test.sh
+
+  .github/
+    workflows/
+      stack-integrity.yml

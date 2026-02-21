@@ -1,0 +1,33 @@
+manifest_version: 1
+repo:
+  name: laforge-model-serving
+  layer: model-serving
+  semver: true
+  release_channel: medium
+
+interfaces:
+  exports:
+    - id: modelserving.model_identity
+      version: 1
+      path: docs/MODEL_IDENTITY.md
+    - id: modelserving.endpoints
+      version: 1
+      path: docs/ENDPOINTS.md
+  consumes:
+    - id: substrate.bringup
+      constraint: ">=1 <2"
+
+deps:
+  upstream:
+    - repo: laforge-substrate
+      ref: "v0.1.0"
+
+determinism:
+  required: false
+  profile: none
+  checks: []
+
+ci:
+  github_actions:
+    workflow: .github/workflows/stack-integrity.yml
+    mode: strict

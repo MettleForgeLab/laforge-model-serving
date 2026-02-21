@@ -1,0 +1,41 @@
+services:
+  vllm-a:
+    image: laforge/vllm-openai:0.5.2-cuda12.6-guided2
+    command:
+      - --host=0.0.0.0
+      - --port=8000
+      - --model=mistralai/Mistral-7B-Instruct-v0.2
+      - --dtype=auto
+      - --max-model-len=8192
+    environment:
+      - NVIDIA_DISABLE_REQUIRE=1
+      - HUGGING_FACE_HUB_TOKEN=${HUGGING_FACE_HUB_TOKEN}
+    ports: ["8000:8000"]
+    volumes:
+      - ${HF_CACHE}:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+
+  vllm-b:
+    image: laforge/vllm-openai:0.5.2-cuda12.6-guided2
+    command:
+      - --host=0.0.0.0
+      - --port=8001
+      - --model=casperhansen/llama-3-8b-instruct-awq
+      - --quantization=awq
+      - --dtype=auto
+      - --max-model-len=8192
+    environment:
+      - NVIDIA_DISABLE_REQUIRE=1
+      - HUGGING_FACE_HUB_TOKEN=${HUGGING_FACE_HUB_TOKEN}
+    ports: ["8001:8001"]
+    volumes:
+      - ${HF_CACHE}:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]

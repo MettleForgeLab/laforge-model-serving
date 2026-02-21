@@ -1,0 +1,24 @@
+name: stack-integrity (laforge-model-serving)
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pyyaml jsonschema
+      - name: Validate forge-deps.yaml
+        run: python scripts/validate_forge_deps.py --manifest forge-deps.yaml --schema forge-deps.schema.json
+      - name: Export drift guard
+        run: |
+          test -f docs/MODEL_IDENTITY.md
+          test -f docs/ENDPOINTS.md
+          test -f compose/docker-compose.model-serving.yml
+          test -f scripts/smoke_test.sh
